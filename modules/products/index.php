@@ -4,12 +4,8 @@ require '../../includes/auth.php';
 require '../../config/db.php';
 require '../../includes/header.php';
 
-// Получаем все товары с названиями категорий и поставщиков
 $stmt = $pdo->query("
-    SELECT 
-        p.*, 
-        c.name as category_name, 
-        s.name as supplier_name 
+    SELECT p.*, c.name as category_name, s.name as supplier_name 
     FROM products p
     LEFT JOIN categories c ON p.category_id = c.id
     LEFT JOIN suppliers s ON p.supplier_id = s.id
@@ -18,62 +14,61 @@ $stmt = $pdo->query("
 $products = $stmt->fetchAll();
 ?>
 
-<div style="display: flex; justify-content: space-between; align-items: center;">
-    <h1>Список товаров</h1>
-    <a href="create.php" role="button" style="background: #27ae60; border-color: #27ae60;">+ Добавить товар</a>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+    <h2 style="margin: 0;">Список товаров</h2>
+    <a href="create.php" class="btn btn-primary" style="text-decoration: none; padding: 0.6rem 1rem;">+ Добавить товар</a>
 </div>
 
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Название</th>
-            <th>Категория</th>
-            <th>Поставщик</th>
-            <th>Всего</th>
-            <th>В резерве</th>
-            <th>Свободно</th>
-            <th>Цена (₽)</th>
-            <th>Действия</th>
-        </tr>
-    </thead>
-    <tbody>
-        <?php if (empty($products)): ?>
-            <tr><td colspan="7" style="text-align: center;">Товаров пока нет</td></tr>
-        <?php else: ?>
-            <?php foreach ($products as $p): ?>
+<div class="table-container">
+    <table>
+        <thead>
             <tr>
-                <td><?= $p['id'] ?></td>
-                <td><strong><?= htmlspecialchars($p['name']) ?></strong></td>
-                <td><?= htmlspecialchars($p['category_name'] ?? '—') ?></td>
-                <td><?= htmlspecialchars($p['supplier_name'] ?? '—') ?></td>
-                                <td><?= $p['quantity'] ?></td>
+                <th>Товар</th>
+                <th>Категория / Поставщик</th>
+                <th>Цена</th>
+                <th>Всего</th>
+                <th>В резерве</th>
+                <th>Свободно</th>
+                <th style="text-align: right;">Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($products as $p): 
+                $available = $p['quantity'] - $p['reserved_quantity'];
+            ?>
+            <tr>
+                <td>
+                    <strong><?= htmlspecialchars($p['name']) ?></strong><br>
+                    <small style="color: #94a3b8;">ID: <?= $p['id'] ?></small>
+                </td>
+                <td>
+                    <?= htmlspecialchars($p['category_name'] ?? '—') ?><br>
+                    <small style="color: #64748b;"><?= htmlspecialchars($p['supplier_name'] ?? '—') ?></small>
+                </td>
+                <td><b><?= number_format($p['price'], 2, '.', ' ') ?> ₽</b></td>
+                <td><?= $p['quantity'] ?></td>
                 <td>
                     <?php if ($p['reserved_quantity'] > 0): ?>
-                        <span style="color: #f39c12; font-weight: bold;"><?= $p['reserved_quantity'] ?></span>
+                        <span class="badge badge-warning"><?= $p['reserved_quantity'] ?></span>
                     <?php else: ?>
-                        0
+                        <span style="color: #cbd5e1;">0</span>
                     <?php endif; ?>
                 </td>
                 <td>
-                    <?php 
-                        $available = $p['quantity'] - $p['reserved_quantity'];
-                        if ($available < $p['min_stock']): 
-                    ?>
-                        <span style="color: #e74c3c; font-weight: bold;"><?= $available ?> ⚠️</span>
+                    <?php if ($available < $p['min_stock']): ?>
+                        <span class="badge badge-danger" title="Ниже мин. остатка"><?= $available ?> ⚠️</span>
                     <?php else: ?>
-                        <strong><?= $available ?></strong>
+                        <span style="font-weight: bold; color: #10b981;"><?= $available ?></span>
                     <?php endif; ?>
                 </td>
-                <td><?= number_format($p['price'], 2, '.', ' ') ?></td>
-                <td>
-                    <a href="edit.php?id=<?= $p['id'] ?>" role="button" style="padding: 5px 10px; font-size: 14px;">✏️</a>
-                    <a href="delete.php?id=<?= $p['id'] ?>" role="button" class="secondary" style="padding: 5px 10px; font-size: 14px; background: #e74c3c; border-color: #e74c3c;" onclick="return confirm('Удалить товар?');">🗑️</a>
+                <td style="text-align: right;">
+                    <a href="edit.php?id=<?= $p['id'] ?>" class="btn" style="background: #f1f5f9; color: #0f172a; padding: 0.4rem 0.8rem; font-size: 0.85rem; text-decoration: none; margin-right: 0.5rem;">✏️</a>
+                    <a href="delete.php?id=<?= $p['id'] ?>" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; text-decoration: none;" onclick="return confirm('Удалить?');">🗑️</a>
                 </td>
             </tr>
             <?php endforeach; ?>
-        <?php endif; ?>
-    </tbody>
-</table>
+        </tbody>
+    </table>
+</div>
 
 <?php require '../../includes/footer.php'; ?>

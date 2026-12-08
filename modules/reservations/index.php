@@ -15,31 +15,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $comment = trim($_POST['comment'] ?? '');
 
     if ($product_id && $qty > 0 && !empty($client_name)) {
-        // Проверяем, сколько свободного товара
-        $stmt = $pdo->prepare("SELECT quantity, reserved_quantity, name FROM products WHERE id = ?");
-        $stmt->execute([$product_id]);
-        $prod = $stmt->fetch();
         
-        $available = $prod['quantity'] - $prod['reserved_quantity'];
-
-        if ($qty > $available) {
-            $error = "Нельзя зарезервировать $qty шт. Товара '{$prod['name']}' свободно только $available шт.";
+        if (mb_strlen($client_name) > 150) {
+            $error = "Имя клиента слишком длинное (максимум 150 символов).";
         } else {
             try {
+                // ОТКРЫВАЕМ ТРАНЗАКЦИЮ ДО ПРОВЕРКИ
                 $pdo->beginTransaction();
 
-                // А) Записываем в таблицу резервов
-                $insert = $pdo->prepare("INSERT INTO reservations (product_id, client_name, quantity, comment) VALUES (?, ?, ?, ?)");
-                $insert->execute([$product_id, $client_name, $qty, $comment]);
+                // FOR UPDATE блокирует строку товара, чтобы никто другой не мог её изменить в этот момент
+                $stmt = $pdo->prepare("SELECT quantity, reserved_quantity, name FROM products WHERE id = ? FOR UPDATE");
+                $stmt->execute([$product_id]);
+                $prod = $stmt->fetch();
+                
+                $available = $prod['quantity'] - $prod['reserved_quantity'];
 
-                // Б) Обновляем общий счетчик резерва в товаре
-                $update = $pdo->prepare("UPDATE products SET reserved_quantity = reserved_quantity + ? WHERE id = ?");
-                $update->execute([$qty, $product_id]);
+                if ($qty > $available) {
+                    $error = "Нельзя зарезервировать $qty шт. Товара '{$prod['name']}' свободно только $available шт.";
+                    $pdo->rollBack(); // Откатываем, так как резервировать нечего
+                } else {
+                    // А) Записываем в таблицу резервов
+                    $insert = $pdo->prepare("INSERT INTO reservations (product_id, client_name, quantity, comment) VALUES (?, ?, ?, ?)");
+                    $insert->execute([$product_id, $client_name, $qty, $comment]);
 
-                $pdo->commit();
-                $success = "Успешно зарезервировано $qty шт. для клиента: " . htmlspecialchars($client_name);
+                    // Б) Обновляем общий счетчик резерва в товаре
+                    $update = $pdo->prepare("UPDATE products SET reserved_quantity = reserved_quantity + ? WHERE id = ?");
+                    $update->execute([$qty, $product_id]);
+
+                    $pdo->commit();
+                    $success = "Успешно зарезервировано $qty шт. для клиента: " . htmlspecialchars($client_name);
+                }
             } catch (Exception $e) {
-                $pdo->rollBack();
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
                 $error = "Ошибка БД: " . $e->getMessage();
             }
         }
@@ -73,7 +82,9 @@ if (isset($_GET['cancel'])) {
             echo "<script>window.location.href='index.php';</script>";
             exit;
         } catch (Exception $e) {
-            $pdo->rollBack();
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
             $error = "Ошибка при отмене: " . $e->getMessage();
         }
     }
