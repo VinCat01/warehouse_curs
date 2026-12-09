@@ -3,19 +3,16 @@
 require '../../includes/auth.php';
 require '../../config/db.php';
 
-// Получаем ID сообщения из ссылки
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) {
     header("Location: index.php");
     exit;
 }
 
-// Запрашиваем сообщение из базы
 $stmt = $pdo->prepare("SELECT * FROM feedback WHERE id = ?");
 $stmt->execute([$id]);
 $msg = $stmt->fetch();
 
-// Если сообщения с таким ID нет — возвращаем в список
 if (!$msg) {
     header("Location: index.php");
     exit;
@@ -39,7 +36,6 @@ require '../../includes/header.php';
 
     <section style="font-size: 16px; line-height: 1.6; white-space: pre-wrap;">
         <?php 
-        // htmlspecialchars защищает от XSS, nl2br сохраняет переносы строк (Enter) из формы
         echo nl2br(htmlspecialchars($msg['message'])); 
         ?>
     </section>

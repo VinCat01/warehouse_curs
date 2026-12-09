@@ -30,9 +30,7 @@ $messages = $pdo->query("SELECT * FROM feedback ORDER BY created_at DESC")->fetc
                 <td><a href="mailto:<?= htmlspecialchars($msg['email']) ?>"><?= htmlspecialchars($msg['email']) ?></a></td>
                 <td>
                     <?php 
-                    // Безопасно экранируем текст
                     $safe_message = htmlspecialchars($msg['message']);
-                    // Если текст длиннее 80 символов, обрезаем и добавляем троеточие
                     if (mb_strlen($safe_message) > 80) {
                         echo mb_substr($safe_message, 0, 80) . '...';
                     } else {

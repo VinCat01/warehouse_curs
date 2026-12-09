@@ -3,31 +3,26 @@
 require '../../includes/auth.php';
 require '../../config/db.php';
 
-// Получаем ID товара из ссылки (например, edit.php?id=5)
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$id) {
     header("Location: index.php");
     exit;
 }
 
-// Получаем данные текущего товара
 $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
 $stmt->execute([$id]);
 $product = $stmt->fetch();
 
-// Если товара с таким ID нет — выкидываем обратно в список
 if (!$product) {
     header("Location: index.php");
     exit;
 }
 
-// Получаем справочники для выпадающих списков
 $categories = $pdo->query("SELECT * FROM categories ORDER BY name")->fetchAll();
 $suppliers = $pdo->query("SELECT * FROM suppliers ORDER BY name")->fetchAll();
 
 $error = '';
 
-// Обработка формы
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name']);
     $category_id = $_POST['category_id'] !== '' ? $_POST['category_id'] : null;
@@ -64,7 +59,6 @@ require '../../includes/header.php';
 
 <form method="POST">
     <label>Название товара *
-        <!-- Обратите внимание: value заполняется данными из БД -->
         <input type="text" name="name" value="<?= htmlspecialchars($product['name']) ?>" required>
     </label>
 
@@ -73,7 +67,6 @@ require '../../includes/header.php';
             <select name="category_id">
                 <option value="">-- Без категории --</option>
                 <?php foreach ($categories as $cat): ?>
-                    <!-- Проверяем, совпадает ли ID категории с текущей, чтобы выделить её -->
                     <option value="<?= $cat['id'] ?>" <?= $product['category_id'] == $cat['id'] ? 'selected' : '' ?>>
                         <?= htmlspecialchars($cat['name']) ?>
                     </option>

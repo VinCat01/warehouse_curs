@@ -1,5 +1,4 @@
 <?php
-// modules/users/index.php
 require '../../includes/auth.php';
 require '../../config/db.php';
 require '../../includes/header.php';

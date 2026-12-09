@@ -17,16 +17,15 @@ body {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* --- Шапка сайта --- */
-/* --- Шапка сайта --- */
+
 .top-nav {
     background-color: var(--nav-bg);
     padding: 0.75rem 1.5rem;
     display: flex;
-    flex-wrap: wrap; /* Разрешаем элементам переноситься на новую строку */
+    flex-wrap: wrap; 
     justify-content: space-between;
     align-items: center;
-    gap: 1rem; /* Отступы между блоками */
+    gap: 1rem; 
     border-bottom: 2px solid var(--primary);
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     margin-bottom: 2rem;
@@ -45,14 +44,14 @@ body {
 
 .nav-links {
     display: flex;
-    flex-wrap: wrap; /* Ссылки тоже могут переноситься */
-    gap: 0.5rem 1rem; /* Отступы: 0.5rem сверху/снизу, 1rem слева/справа */
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem; 
     justify-content: center;
     align-items: center;
 }
 
 .nav-links a {
-    padding: 0.4rem 0.6rem; /* Сделали кнопки чуть компактнее */
+    padding: 0.4rem 0.6rem; 
     border-radius: 6px;
     font-size: 0.9rem;
 }
@@ -62,17 +61,16 @@ body {
     color: white;
 }
 
-/* Блок с профилем и выходом */
+
 .nav-user {
     display: flex;
     align-items: center;
     gap: 1rem;
 }
 
-/* --- АДАПТИВ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ --- */
 @media (max-width: 768px) {
     .top-nav {
-        flex-direction: column; /* На телефоне выстраиваем все блоки друг под другом */
+        flex-direction: column; 
         text-align: center;
         padding: 1rem;
     }
@@ -88,7 +86,7 @@ body {
     }
 }
 
-/* --- Контейнеры и карточки --- */
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -104,7 +102,7 @@ body {
     margin-bottom: 1.5rem;
 }
 
-/* --- Таблицы --- */
+
 .table-container {
     background: white;
     border-radius: 10px;
@@ -139,7 +137,7 @@ tr:hover td {
     background-color: #f8fafc;
 }
 
-/* --- Бейджи статусов --- */
+
 .badge {
     padding: 0.25rem 0.75rem;
     border-radius: 999px;
@@ -153,7 +151,7 @@ tr:hover td {
 .badge-danger { background: #fee2e2; color: #991b1b; }
 .badge-primary { background: #dbeafe; color: #1e40af; }
 
-/* --- Кнопки --- */
+
 button, .btn {
     border-radius: 8px !important;
     font-weight: 500 !important;
@@ -165,7 +163,7 @@ button, .btn {
 .btn-danger { background: var(--danger); color: white; border: none; }
 .btn-danger:hover { background: #dc2626; }
 
-/* --- Формы --- */
+
 input, select, textarea {
     border-radius: 8px !important;
     border: 1px solid #cbd5e1 !important;
@@ -184,7 +182,7 @@ input:focus, select:focus, textarea:focus {
     margin-bottom: 1.5rem;
 }
 
-/* --- Статистика на дашборде --- */
+
 .stat-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -212,22 +210,20 @@ input:focus, select:focus, textarea:focus {
 }
 
 
-/* ==========================================
-   АДАПТИВ ДЛЯ МОБИЛЬНЫХ (до 767px)
-   ========================================== */
+
 @media (max-width: 767px) {
-    /* Фикс контейнера таблиц (чтобы был скролл) */
+
     .table-container {
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
     }
     
-    /* Заставляем таблицу быть шире экрана, чтобы колонки не давились */
+
     .table-container table {
         min-width: 700px !important;
     }
 
-    /* Шапка страницы (Заголовок + Кнопка) в колонку */
+
     .page-header {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -239,21 +235,18 @@ input:focus, select:focus, textarea:focus {
         text-align: center;
     }
 
-    /* Панель фильтров в 1 колонку */
     .filter-grid {
         grid-template-columns: 1fr !important;
     }
 
-    /* Кнопки в формах */
+
     .form-actions {
         flex-direction: column !important;
     }
 }
 
 
-/* ==========================================
-   УНИВЕРСАЛЬНЫЙ ЗАГОЛОВОК СТРАНИЦЫ
-   ========================================== */
+
 .page-header {
     display: flex;
     justify-content: space-between;
@@ -266,11 +259,9 @@ input:focus, select:focus, textarea:focus {
     margin: 0;
 }
 
-/* ==========================================
-   АДАПТИВ ДЛЯ МОБИЛЬНЫХ (до 767px)
-   ========================================== */
+
 @media (max-width: 767px) {
-    /* Заголовок и кнопка в колонку */
+
     .page-header {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -281,7 +272,7 @@ input:focus, select:focus, textarea:focus {
         text-align: center;
     }
 
-    /* Кнопки на мобилках на всю ширину */
+
     .btn-mobile-full {
         width: 100% !important;
         display: block;
@@ -289,7 +280,7 @@ input:focus, select:focus, textarea:focus {
         margin-bottom: 0.5rem;
     }
 
-    /* Таблицы со скроллом */
+
     .table-container {
         overflow-x: auto !important;
     }
@@ -297,13 +288,13 @@ input:focus, select:focus, textarea:focus {
         min-width: 700px !important;
     }
 
-    /* Панель фильтров в колонку */
+
     .filter-grid {
         grid-template-columns: 1fr !important;
     }
 }
 
-/* Кликабельные карточки статистики */
+
 .stat-card-link {
     text-decoration: none;
     color: inherit;
@@ -320,9 +311,7 @@ input:focus, select:focus, textarea:focus {
     border-color: var(--primary);
 }
 
-/* ==========================================
-   ГРУППА КНОПОК В ФОРМАХ (Провести/Отмена)
-   ========================================== */
+
 .form-actions {
     display: flex;
     gap: 1rem;
@@ -333,24 +322,24 @@ input:focus, select:focus, textarea:focus {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 48px; /* Одинаковая высота для всех */
+    height: 48px; 
     margin: 0;
     text-decoration: none;
 }
 
 .form-actions .btn-primary {
-    flex: 1; /* Основная кнопка занимает всё свободное место */
+    flex: 1; 
 }
 
 .form-actions .btn-cancel {
-    flex: 0 0 auto; /* Кнопка отмены занимает только нужное место */
+    flex: 0 0 auto; 
     background: #e2e8f0;
     color: #334155;
     border: none;
     padding: 0 1.5rem;
 }
 
-/* На мобилках кнопки встают в колонку */
+
 @media (max-width: 767px) {
     .form-actions {
         flex-direction: column;

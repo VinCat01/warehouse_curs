@@ -100,7 +100,6 @@ require '../../includes/header.php';
             <input type="text" name="comment" placeholder="Накладная №...">
         </label>
 
-        <!-- ИСПОЛЬЗУЕМ НОВЫЙ КЛАСС FORM-ACTIONS -->
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">Провести операцию</button>
             <a href="index.php" class="btn btn-cancel">Отмена</a>

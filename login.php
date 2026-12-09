@@ -78,7 +78,6 @@
             <button type="submit">Войти в систему</button>
         </form>
 
-        <!-- ТОЧКА ВХОДА ДЛЯ ГОСТЕЙ -->
         <div style="margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
             <a href="feedback.php" style="font-size: 0.9rem; color: #64748b; text-decoration: none;">
                 ✉️ Связаться с администратором

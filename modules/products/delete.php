@@ -10,6 +10,5 @@ if ($id) {
     $stmt->execute([$id]);
 }
 
-// В любом случае возвращаемся в список
 header("Location: index.php");
 exit;

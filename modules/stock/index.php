@@ -4,7 +4,6 @@ require '../../includes/auth.php';
 require '../../config/db.php';
 require '../../includes/header.php';
 
-// Получаем историю движений с названиями товаров
 $stmt = $pdo->query("
     SELECT sm.*, p.name as product_name 
     FROM stock_movements sm 

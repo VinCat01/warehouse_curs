@@ -1,5 +1,4 @@
 <?php
-// modules/users/create.php
 require '../../includes/auth.php';
 require '../../config/db.php';
 

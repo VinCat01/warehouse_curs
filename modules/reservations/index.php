@@ -7,7 +7,6 @@ require '../../includes/header.php';
 $error = '';
 $success = '';
 
-// 1. Обработка СОЗДАНИЯ резерва
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $product_id = filter_input(INPUT_POST, 'product_id', FILTER_VALIDATE_INT);
     $qty = filter_input(INPUT_POST, 'quantity', FILTER_VALIDATE_INT);
@@ -20,10 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = "Имя клиента слишком длинное (максимум 150 символов).";
         } else {
             try {
-                // ОТКРЫВАЕМ ТРАНЗАКЦИЮ ДО ПРОВЕРКИ
                 $pdo->beginTransaction();
 
-                // FOR UPDATE блокирует строку товара, чтобы никто другой не мог её изменить в этот момент
                 $stmt = $pdo->prepare("SELECT quantity, reserved_quantity, name FROM products WHERE id = ? FOR UPDATE");
                 $stmt->execute([$product_id]);
                 $prod = $stmt->fetch();
@@ -32,13 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if ($qty > $available) {
                     $error = "Нельзя зарезервировать $qty шт. Товара '{$prod['name']}' свободно только $available шт.";
-                    $pdo->rollBack(); // Откатываем, так как резервировать нечего
+                    $pdo->rollBack();
                 } else {
-                    // А) Записываем в таблицу резервов
                     $insert = $pdo->prepare("INSERT INTO reservations (product_id, client_name, quantity, comment) VALUES (?, ?, ?, ?)");
                     $insert->execute([$product_id, $client_name, $qty, $comment]);
 
-                    // Б) Обновляем общий счетчик резерва в товаре
                     $update = $pdo->prepare("UPDATE products SET reserved_quantity = reserved_quantity + ? WHERE id = ?");
                     $update->execute([$qty, $product_id]);
 
@@ -57,23 +52,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// 2. Обработка ОТМЕНЫ резерва
 if (isset($_GET['cancel'])) {
     $res_id = filter_input(INPUT_GET, 'cancel', FILTER_VALIDATE_INT);
     if ($res_id) {
         try {
             $pdo->beginTransaction();
             
-            // Получаем данные резерва перед удалением
             $stmt = $pdo->prepare("SELECT product_id, quantity FROM reservations WHERE id = ?");
             $stmt->execute([$res_id]);
             $res = $stmt->fetch();
 
             if ($res) {
-                // А) Удаляем из таблицы резервов
                 $pdo->prepare("DELETE FROM reservations WHERE id = ?")->execute([$res_id]);
                 
-                // Б) Уменьшаем общий счетчик в товаре
                 $pdo->prepare("UPDATE products SET reserved_quantity = reserved_quantity - ? WHERE id = ?")
                     ->execute([$res['quantity'], $res['product_id']]);
             }
@@ -90,10 +81,8 @@ if (isset($_GET['cancel'])) {
     }
 }
 
-// Получаем товары для выпадающего списка
 $products = $pdo->query("SELECT id, name, quantity, reserved_quantity FROM products ORDER BY name")->fetchAll();
 
-// Получаем список активных резервов
 $reservations = $pdo->query("
     SELECT r.*, p.name as product_name 
     FROM reservations r
@@ -108,7 +97,6 @@ $reservations = $pdo->query("
 <?php if ($success): ?> <div style="background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 15px;"><?= $success ?></div> <?php endif; ?>
 
 <div class="grid">
-    <!-- Форма создания резерва -->
     <article>
         <h3>Зарезервировать товар</h3>
         <form method="POST">
@@ -141,7 +129,6 @@ $reservations = $pdo->query("
         </form>
     </article>
     
-    <!-- Таблица активных резервов -->
     <article>
         <h3>Активные резервы</h3>
         <table>

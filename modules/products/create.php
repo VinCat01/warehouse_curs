@@ -3,13 +3,11 @@
 require '../../includes/auth.php';
 require '../../config/db.php';
 
-// Получаем категории и поставщиков для выпадающих списков
 $categories = $pdo->query("SELECT * FROM categories ORDER BY name")->fetchAll();
 $suppliers = $pdo->query("SELECT * FROM suppliers ORDER BY name")->fetchAll();
 
 $error = '';
 
-// Обработка отправки формы
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name']);
     $category_id = $_POST['category_id'] ?: null;
@@ -18,7 +16,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $price = (float)$_POST['price'];
     $min_stock = (int)$_POST['min_stock'];
 
-    // Простейшая валидация (на сервере)
     if (empty($name)) {
         $error = 'Название товара обязательно!';
     } else {
@@ -52,7 +49,6 @@ require '../../includes/header.php';
             <input type="text" name="name" required>
         </label>
 
-        <!-- Используем класс form-grid для красивого расположения в 2 колонки -->
         <div class="form-grid">
             <label>Категория
                 <select name="category_id">
@@ -87,7 +83,6 @@ require '../../includes/header.php';
             </label>
         </div>
 
-        <!-- ИСПОЛЬЗУЕМ НОВЫЙ КЛАСС FORM-ACTIONS ДЛЯ КНОПОК -->
         <div class="form-actions">
             <button type="submit" class="btn btn-primary">Сохранить товар</button>
             <a href="index.php" class="btn btn-cancel">Отмена</a>
