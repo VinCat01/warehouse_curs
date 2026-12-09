@@ -1,6 +1,6 @@
 <?php session_start(); ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light"> <!-- Жестко фиксируем светлую тему -->
 <head>
     <meta charset="UTF-8">
     <title>Вход в систему | WarehousePro</title>
@@ -12,8 +12,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 1rem;
         }
         .login-card {
             background: white;
@@ -24,10 +25,35 @@
             max-width: 400px;
             text-align: center;
         }
-        .login-card h2 { color: #1e293b; margin-bottom: 0.5rem; font-weight: 700; }
-        .login-card p { color: #64748b; margin-bottom: 2rem; font-size: 0.9rem; }
-        .login-card input { background: #f8fafc; margin-bottom: 1rem; }
-        .login-card button { background: #2563eb; width: 100%; margin-top: 1rem; font-weight: 600; font-size: 1rem; padding: 0.75rem; }
+        .login-card h2 { color: #1e293b !important; margin-bottom: 0.5rem; font-weight: 700; }
+        .login-card p { color: #64748b !important; margin-bottom: 2rem; font-size: 0.9rem; }
+        
+        /* ЖЕСТКО ФИКСИМ ЦВЕТА ПОЛЕЙ ВВОДА */
+        .login-card label {
+            color: #475569 !important;
+            font-weight: 500 !important;
+        }
+        .login-card input {
+            background-color: #f8fafc !important;
+            color: #0f172a !important; /* Темный текст */
+            border: 1px solid #cbd5e1 !important;
+            margin-bottom: 1rem;
+            padding: 0.75rem !important;
+        }
+        .login-card input:focus {
+            border-color: #2563eb !important;
+            background-color: #ffffff !important;
+        }
+        .login-card button {
+            background: #2563eb !important; /* Принудительно синяя */
+            color: white !important;
+            width: 100%;
+            margin-top: 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.75rem;
+            border: none;
+        }
     </style>
 </head>
 <body>
@@ -51,6 +77,13 @@
             </label>
             <button type="submit">Войти в систему</button>
         </form>
+
+        <!-- ТОЧКА ВХОДА ДЛЯ ГОСТЕЙ -->
+        <div style="margin-top: 2rem; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
+            <a href="feedback.php" style="font-size: 0.9rem; color: #64748b; text-decoration: none;">
+                ✉️ Связаться с администратором
+            </a>
+        </div>
     </div>
 </body>
 </html>

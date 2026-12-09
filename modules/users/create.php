@@ -14,16 +14,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (strlen($password) < 4) {
         $error = 'Пароль должен быть не менее 4 символов.';
     } else {
-        // Проверяем, нет ли уже такого логина
         $stmt = $pdo->prepare("SELECT id FROM users WHERE username = ?");
         $stmt->execute([$username]);
         
         if ($stmt->fetch()) {
             $error = 'Пользователь с таким логином уже существует!';
         } else {
-            // Хешируем пароль (ВАЖНО: никогда не храните пароли в открытом виде!)
             $hash = password_hash($password, PASSWORD_DEFAULT);
-            
             $insert = $pdo->prepare("INSERT INTO users (username, password_hash, role) VALUES (?, ?, 'admin')");
             $insert->execute([$username, $hash]);
             
@@ -34,19 +31,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require '../../includes/header.php';
 ?>
-<h1>Добавление пользователя</h1>
+
+<div class="page-header">
+    <h2>Добавление пользователя</h2>
+</div>
+
 <?php if ($error): ?>
-    <div style="background: #ffcccc; color: #cc0000; padding: 10px; border-radius: 5px; margin-bottom: 15px;"><?= $error ?></div>
+    <div style="background: #ffcccc; color: #cc0000; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+        <?= $error ?>
+    </div>
 <?php endif; ?>
 
-<form method="POST" style="max-width: 500px;">
-    <label>Логин *
-        <input type="text" name="username" required autofocus>
-    </label>
-    <label>Пароль *
-        <input type="password" name="password" required>
-    </label>
-    <button type="submit">Создать</button>
-    <a href="index.php" role="button" class="secondary">Отмена</a>
-</form>
+<article class="card" style="max-width: 600px; margin: 0 auto;">
+    <form method="POST">
+        <label>Логин *
+            <input type="text" name="username" required autofocus placeholder="Например: admin2">
+        </label>
+        
+        <label>Пароль *
+            <input type="password" name="password" required placeholder="Минимум 4 символа">
+        </label>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Создать аккаунт</button>
+            <a href="index.php" class="btn btn-cancel">Отмена</a>
+        </div>
+    </form>
+</article>
+
 <?php require '../../includes/footer.php'; ?>

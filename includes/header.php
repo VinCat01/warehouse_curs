@@ -14,7 +14,7 @@ if (session_status() === PHP_SESSION_NONE) { session_start(); }
 <body>
     <nav class="top-nav">
         <div class="brand-logo">
-            <a href="/warehouse/index.php">📦 WarehousePro</a>
+            <a href="/warehouse/index.php">📦 Складской учет с резервированием</a>
         </div>
         
         <div class="nav-links">
@@ -29,7 +29,7 @@ if (session_status() === PHP_SESSION_NONE) { session_start(); }
             <?php endif; ?>
         </div>
 
-        <div>
+         <div class="nav-user">
             <?php if (isset($_SESSION['user_id'])): ?>
                 <span style="color: #94a3b8; margin-right: 1rem; font-size: 0.9rem;">
                     <?= htmlspecialchars($_SESSION['username']) ?>

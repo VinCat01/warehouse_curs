@@ -1,4 +1,5 @@
 <?php
+// index.php
 require 'includes/auth.php';
 require 'config/db.php';
 require 'includes/header.php';
@@ -22,18 +23,29 @@ $recentMovements = $stmt->fetchAll();
 </div>
 
 <div class="stat-grid">
-    <div class="stat-card">
-        <h3>Всего наименований</h3>
-        <h2><?= $totalProducts ?></h2>
-    </div>
-    <div class="stat-card warning">
-        <h3>В резерве (шт)</h3>
-        <h2><?= $totalReserved ?: 0 ?></h2>
-    </div>
-    <div class="stat-card danger">
-        <h3>Требуют заказа</h3>
-        <h2><?= $lowStockCount ?></h2>
-    </div>
+    <!-- Кликабельная карточка: Всего товаров -->
+    <a href="modules/products/index.php" class="stat-card-link">
+        <div class="stat-card">
+            <h3>Всего наименований</h3>
+            <h2><?= $totalProducts ?></h2>
+        </div>
+    </a>
+
+    <!-- Кликабельная карточка: В резерве -->
+    <a href="modules/reservations/index.php" class="stat-card-link">
+        <div class="stat-card warning">
+            <h3>В резерве (шт)</h3>
+            <h2><?= $totalReserved ?: 0 ?></h2>
+        </div>
+    </a>
+
+    <!-- Кликабельная карточка: Требуют заказа (с фильтром) -->
+    <a href="modules/products/index.php?low_stock=1" class="stat-card-link">
+        <div class="stat-card danger">
+            <h3>Требуют заказа</h3>
+            <h2><?= $lowStockCount ?></h2>
+        </div>
+    </a>
 </div>
 
 <h3 style="margin-bottom: 1rem;">Последние операции</h3>

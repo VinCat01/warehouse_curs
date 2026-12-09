@@ -41,7 +41,7 @@ $messages = $pdo->query("SELECT * FROM feedback ORDER BY created_at DESC")->fetc
                     ?>
                 </td>
                 <td>
-                    <a href="view.php?id=<?= $msg['id'] ?>" role="button" style="padding: 5px 10px; font-size: 14px; background: #3498db; border-color: #3498db;">👁️ Читать</a>
+                    <a href="view.php?id=<?= $msg['id'] ?>" role="button" style="padding: 5px 10px; font-size: 14px; background: #3498db; border-color: #3498db;">Читать</a>
                 </td>
             </tr>
             <?php endforeach; ?>

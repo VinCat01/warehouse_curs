@@ -21,22 +21,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require '../../includes/header.php';
 ?>
-<h1>Добавление поставщика</h1>
+
+<div class="page-header">
+    <h2>Добавление поставщика</h2>
+</div>
+
 <?php if ($error): ?>
-    <div style="background: #ffcccc; color: #cc0000; padding: 10px; border-radius: 5px; margin-bottom: 15px;"><?= $error ?></div>
+    <div style="background: #ffcccc; color: #cc0000; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+        <?= $error ?>
+    </div>
 <?php endif; ?>
 
-<form method="POST">
-    <label>Название компании *
-        <input type="text" name="name" required autofocus>
-    </label>
-    <label>Контактное лицо
-        <input type="text" name="contact_person">
-    </label>
-    <label>Телефон
-        <input type="text" name="phone" placeholder="+7(999)123-45-67">
-    </label>
-    <button type="submit">Сохранить</button>
-    <a href="index.php" role="button" class="secondary">Отмена</a>
-</form>
+<article class="card" style="max-width: 800px; margin: 0 auto;">
+    <form method="POST">
+        <label>Название компании *
+            <input type="text" name="name" required autofocus placeholder="ООО Ромашка">
+        </label>
+
+        <div class="form-grid">
+            <label>Контактное лицо
+                <input type="text" name="contact_person" placeholder="Иванов Иван Иванович">
+            </label>
+            
+            <label>Телефон
+                <input type="text" name="phone" placeholder="+7(999)123-45-67">
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить поставщика</button>
+            <a href="index.php" class="btn btn-cancel">Отмена</a>
+        </div>
+    </form>
+</article>
+
 <?php require '../../includes/footer.php'; ?>

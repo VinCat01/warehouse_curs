@@ -14,9 +14,9 @@ $stmt = $pdo->query("
 $movements = $stmt->fetchAll();
 ?>
 
-<div style="display: flex; justify-content: space-between; align-items: center;">
-    <h1>Движение товаров</h1>
-    <a href="create.php" role="button" style="background: #27ae60; border-color: #27ae60;">+ Оформить операцию</a>
+<div class="page-header">
+    <h2>Движение товаров</h2>
+    <a href="create.php" class="btn btn-primary" style="text-decoration: none;">+ Добавить ...</a>
 </div>
 
 <table>

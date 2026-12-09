@@ -6,9 +6,9 @@ require '../../includes/header.php';
 
 $suppliers = $pdo->query("SELECT * FROM suppliers ORDER BY name")->fetchAll();
 ?>
-<div style="display: flex; justify-content: space-between; align-items: center;">
-    <h1>Поставщики</h1>
-    <a href="create.php" role="button" style="background: #27ae60; border-color: #27ae60;">+ Добавить поставщика</a>
+<div class="page-header">
+    <h2>Поставщики</h2>
+    <a href="create.php" class="btn btn-primary" style="text-decoration: none;">+ Добавить ...</a>
 </div>
 
 <table>

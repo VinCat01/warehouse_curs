@@ -7,9 +7,9 @@ require '../../includes/header.php';
 $users = $pdo->query("SELECT id, username, role, created_at FROM users ORDER BY id")->fetchAll();
 ?>
 
-<div style="display: flex; justify-content: space-between; align-items: center;">
-    <h1>Управление пользователями</h1>
-    <a href="create.php" role="button" style="background: #27ae60; border-color: #27ae60;">+ Добавить пользователя</a>
+<div class="page-header">
+    <h2>Управление пользователями</h2>
+    <a href="create.php" class="btn btn-primary" style="text-decoration: none;">+ Добавить ...</a>
 </div>
 
 <table>
