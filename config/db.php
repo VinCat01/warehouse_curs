@@ -17,3 +17,6 @@ try {
 } catch (\PDOException $e) {
     die("Ошибка подключения к базе данных: " . $e->getMessage());
 }
+
+// Путь к папке с файлами (вне корня сайта)
+define('UPLOAD_DIR', __DIR__ . '/../../../warehouse_files/');

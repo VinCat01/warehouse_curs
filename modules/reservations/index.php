@@ -2,7 +2,9 @@
 // modules/reservations/index.php
 require '../../includes/auth.php';
 require '../../config/db.php';
+requireRole(['admin', 'manager']);
 require '../../includes/header.php';
+
 
 $error = '';
 $success = '';
